@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Promoções de Viagem – Janeiro 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f2f5fa;
+      color: #222;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 3px solid #0057ff;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    header img {
+      max-height: 60px;
+    }
+
+    .timer {
+      background: #ffdf00;
+      padding: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 25px 15px 10px;
+      font-size: 22px;
+      color: #0057ff;
+      text-align: center;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 15px 30px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+      width: 100%;
+      max-width: 320px;
+      padding: 15px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    .preco {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00c853;
+    }
+
+    .cta {
+      display: block;
+      background: #25D366;
+      color: #fff;
+      text-align: center;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    .cta:hover {
+      background: #1ebe5d;
+    }
+
+    footer {
+      background: #0057ff;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .card img {
+        height: 150px;
+      }
+      h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <!-- TROQUE A LOGO SE QUISER -->
+  <img src="LOGO_URL" alt="Logo da Empresa">
+</header>
+
+<div class="timer" id="timer">
+  ⏳ Oferta acaba em 30:00
+</div>
+
+<h2>Bate-volta – Saídas imediatas</h2>
+
+<section class="cards">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1551984424-9b8f1a8f8c9a?w=600" alt="Paraty">
+    <h3>Paraty – RJ</h3>
+    <p>Ônibus leito saindo de SP • Centro histórico + almoço</p>
+    <div class="preco">R$ 119</div>
+    <a class="cta" href="https://wa.me/553171813016?text=Olá,%20tenho%20interesse%20no%20bate-volta%20para%20Paraty" target="_blank">
+      Falar no WhatsApp
+    </a>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600" alt="Rio de Janeiro">
+    <h3>Rio de Janeiro – RJ</h3>
+    <p>Cristo + Pão de Açúcar + Praia</p>
+    <div class="preco">R$ 149</div>
+    <a class="cta" href="https://wa.me/553171813016?text=Olá,%20tenho%20interesse%20no%20bate-volta%20para%20o%20Rio%20de%20Janeiro" target="_blank">
+      Falar no WhatsApp
+    </a>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1600606522928-6e7576c138d5?w=600" alt="Búzios">
+    <h3>Búzios – RJ</h3>
+    <p>7 praias + passeio de barco</p>
+    <div class="preco">R$ 169</div>
+    <a class="cta" href="https://wa.me/553171813016?text=Olá,%20tenho%20interesse%20no%20bate-volta%20para%20Búzios" target="_blank">
+      Falar no WhatsApp
+    </a>
+  </div>
+
+</section>
+
+<footer>
+  Central de Vendas: (31) 7181-3016<br>
+  Atendimento exclusivo via WhatsApp
+</footer>
+
+<!-- BOTÃO WHATSAPP FIXO -->
+<a href="https://wa.me/553171813016"
+   target="_blank"
+   style="
+     position:fixed;
+     bottom:20px;
+     right:20px;
+     background:#25D366;
+     color:#fff;
+     padding:15px 20px;
+     border-radius:50px;
+     font-size:16px;
+     font-weight:700;
+     text-decoration:none;
+     box-shadow:0 4px 12px rgba(0,0,0,.35);
+     z-index:999;">
+   💬 WhatsApp
+</a>
+
+<!-- CONTADOR EM SEGUNDOS -->
+<script>
+  let totalSeconds = 30 * 60;
+  const timer = document.getElementById('timer');
+
+  const interval = setInterval(() => {
+    const min = Math.floor(totalSeconds / 60);
+    const sec = totalSeconds % 60;
+
+    timer.innerHTML = `⏳ Oferta acaba em ${min}:${sec.toString().padStart(2,'0')}`;
+
+    totalSeconds--;
+
+    if (totalSeconds < 0) {
+      clearInterval(interval);
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
